@@ -1,0 +1,3267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator – Exact Age in Years, Months, Days, Hours & Seconds</title>
+  <meta name="description" content="Calculate your exact age in years, months, days, weeks, hours, and live ticking seconds. Includes next birthday countdown, date-to-date duration, business days filter, and age gap calculator. 100% private in-browser tool." />
+  <meta name="keywords" content="age calculator, exact age calculator, birthday countdown, date difference calculator, age gap calculator, calculate age in years months days, business days calculator" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://AgeCalc.pages.dev/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Age Calculator – Exact Age in Years, Months, Days, Hours & Seconds" />
+  <meta property="og:description" content="Precision horology-grade age and date difference calculator. Instant calendar-exact Y/M/D breakdown, birthday countdown, business day filters, and age comparison." />
+  <meta property="og:url" content="https://AgeCalc.pages.dev/" />
+  <meta property="og:site_name" content="AgeCalc Studio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Age Calculator – Exact Age in Years, Months, Days, Hours & Seconds" />
+  <meta name="twitter:description" content="Instant, private, calendar-accurate age calculator with live ticking seconds, next birthday progress ring, and date span tools." />
+
+  <!-- Google Fonts: Fraunces (Editorial Display), Plus Jakarta Sans (Clean UI), JetBrains Mono (Tabular Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       GOOGLE ANALYTICS (GA4) PLACEHOLDER
+       Replace G-XXXXXXXXXX with your actual Measurement ID when deploying.
+       ===================================================================== -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- JSON-LD Structured Data: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "AgeCalc — Exact Age & Date Difference Calculator",
+        "url": "https://AgeCalc.pages.dev/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free, instant, browser-based age and date difference calculator providing calendar-exact years, months, days, live seconds, next birthday countdown, date span math, and age gap comparisons."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is exact calendar age calculated in years, months, and days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exact calendar age is calculated by counting full completed calendar years from your birth date to the target date, then full completed calendar months, and finally the remaining exact days—accounting for 28, 29, 30, and 31-day months rather than dividing total days by 365.25."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the calculator handle leap year birthdays on February 29?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you were born on February 29, your completed age increments after February 28 in non-leap years (recognizing March 1 as the legal anniversary in most jurisdictions) and on February 29 during leap years. The birthday countdown automatically targets the next valid calendar occurrence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Inclusive and Exclusive date counting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exclusive counting measures the elapsed nights or 24-hour intervals between two dates (e.g., Monday to Wednesday equals 2 days). Inclusive counting includes both the start date and end date in the tally (Monday to Wednesday equals 3 days), which is standard for leave requests, event passes, and warranty periods."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Working / Business Days filter work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When Business Days Only is enabled, the calculator iterates across your chosen date range and excludes Saturdays and Sundays, giving you the exact count of Monday-through-Friday workdays alongside the total calendar span."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check my exact age on a past or future cutoff date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Change the 'Age As Of / Target Date' field to any past or future date—such as a competitive exam eligibility date, school enrollment cutoff, or retirement milestone—to see your exact age on that specific day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my birth date or personal data uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AgeCalc runs 100% locally inside your web browser using client-side JavaScript. Your dates are never transmitted to any server, and saved profiles remain strictly in your device's localStorage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & LUXURY HOROLOGY PALETTE
+       ========================================================================== */
+    :root {
+      --bg-void: #070a09;
+      --bg-deep: #0c1210;
+      --bg-surface: #0e1512;
+      --bg-surface-elevated: #131d19;
+      --bg-input: #090e0c;
+
+      --text-primary: #f6f4ef;
+      --text-secondary: #9aa5a0;
+      --text-muted: #687570;
+
+      --emerald: #10b981;
+      --emerald-deep: #059669;
+      --emerald-glow: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-copper: #d97706;
+      --amber-glow: rgba(217, 119, 6, 0.14);
+
+      --border-subtle: rgba(246, 244, 239, 0.08);
+      --border-strong: rgba(246, 244, 239, 0.16);
+      --border-emerald: rgba(16, 185, 129, 0.35);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 45% at 22% -5%, rgba(16, 185, 129, 0.11), transparent 65%),
+        radial-gradient(ellipse 70% 40% at 82% 4%, rgba(217, 119, 6, 0.09), transparent 60%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 45%, var(--bg-void) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Subtle horological micro-grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(246, 244, 239, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(246, 244, 239, 0.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. STICKY GLASSMORPHIC NAVIGATION HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 10, 9, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(217, 119, 6, 0.18));
+      border: 1px solid rgba(246, 244, 239, 0.15);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));
+      color: #04130d;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: rgba(246, 244, 239, 0.04);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(246, 244, 239, 0.08);
+      border-color: var(--border-strong);
+    }
+
+    .btn-amber {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .btn-amber:hover {
+      background: rgba(217, 119, 6, 0.22);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 58px 0 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--emerald) 10%, #a7f3d0 50%, var(--amber) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions .btn-primary {
+      padding: 13px 28px;
+      font-size: 0.95rem;
+    }
+
+    .trust-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .trust-pill svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. ADSTERRA MONETIZATION CONTAINERS (CLS-SAFE & POLICY-COMPLIANT)
+       ========================================================================== */
+    .ad-wrapper {
+      margin: 26px auto;
+      padding: 10px 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 21, 18, 0.55);
+      border: 1px dashed rgba(246, 244, 239, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .ad-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      user-select: none;
+    }
+
+    .ad-slot-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    #ad-slot-top .ad-slot-inner,
+    #ad-slot-footer .ad-slot-inner {
+      min-height: 90px;
+    }
+
+    #ad-slot-mid-native .ad-slot-inner {
+      min-height: 120px;
+    }
+
+    #ad-slot-article .ad-slot-inner {
+      min-height: 100px;
+    }
+
+    /* ==========================================================================
+       5. CALCULATOR WORKSPACE
+       ========================================================================== */
+    .workspace-section {
+      padding: 16px 0 36px;
+    }
+
+    .workspace-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Mode Tabs Bar */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(7, 10, 9, 0.65);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+      background: rgba(246, 244, 239, 0.03);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(14, 21, 18, 0.95));
+      border-color: var(--border-emerald);
+      color: var(--text-primary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-tab .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(246, 244, 239, 0.06);
+      color: var(--amber);
+    }
+
+    /* Smart Filter & Control Ribbon */
+    .filter-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 24px;
+      background: rgba(19, 29, 25, 0.55);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .pill-btn.active {
+      background: var(--bg-surface-elevated);
+      color: var(--emerald);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Main Workspace Grid: Inputs Left, Horology Telemetry Right */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 0;
+    }
+
+    .input-pane {
+      padding: 28px;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-label span.opt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .date-input, .text-input, .select-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color-scheme: dark;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .text-input {
+      font-family: var(--font-sans);
+    }
+
+    .date-input:focus, .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-glow);
+    }
+
+    .quick-date-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(246, 244, 239, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Add/Subtract Offset Sub-panel in Tab 2 */
+    .offset-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(9, 14, 12, 0.75);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .offset-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .offset-controls {
+      display: grid;
+      grid-template-columns: 95px 1fr 115px;
+      gap: 10px;
+    }
+
+    /* Validation Alert Banner */
+    .validation-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      font-size: 0.84rem;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .validation-banner.visible {
+      display: flex;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Output / Horology Telemetry Pane */
+    .output-pane {
+      padding: 28px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.08), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(217, 119, 6, 0.06), transparent 45%),
+        var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Primary Age Hero Readout */
+    .hero-readout {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(19, 29, 25, 0.9), rgba(9, 14, 12, 0.95));
+      border: 1px solid var(--border-emerald);
+      position: relative;
+    }
+
+    .readout-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .readout-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+    }
+
+    .live-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .live-toggle.paused {
+      background: rgba(246, 244, 239, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .ymd-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ymd-card {
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(7, 10, 9, 0.65);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .ymd-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .ymd-card:first-child .ymd-val {
+      color: var(--emerald);
+    }
+
+    .ymd-lbl {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .live-seconds-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .live-seconds-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    /* Signature Visual Element: Chrono Ring & Next Birthday Countdown */
+    .chrono-ring-panel {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(9, 14, 12, 0.75);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 112px;
+      height: 112px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(246, 244, 239, 0.08);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#chronoGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 289.02;
+      stroke-dashoffset: 72;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .ring-sub {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .bday-details h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bday-countdown-text {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .meta-badge {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(246, 244, 239, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Granularity Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric-card {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: rgba(9, 14, 12, 0.65);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Saved Profiles Bar */
+    .saved-bar {
+      padding: 18px 28px;
+      background: rgba(7, 10, 9, 0.6);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .saved-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .saved-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .saved-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .save-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-form input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      width: 190px;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .saved-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    .saved-chip-load {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+    }
+
+    .saved-chip-load:hover {
+      color: var(--emerald);
+    }
+
+    .saved-chip-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+    }
+
+    .saved-chip-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 2px 4px;
+    }
+
+    .saved-chip-del:hover {
+      color: #f87171;
+    }
+
+    /* ==========================================================================
+       6. FEATURE GRID & 3-STEP GUIDE
+       ========================================================================== */
+    .section-block {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 42px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-card:nth-child(even) .feature-icon {
+      background: rgba(217, 119, 6, 0.1);
+      border-color: rgba(245, 158, 11, 0.25);
+      color: var(--amber);
+    }
+
+    .feature-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* 3-Step Visual Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--bg-surface-elevated), var(--bg-surface));
+      border: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7. LONG-FORM EDITORIAL SEO GUIDE (2,000+ WORDS)
+       ========================================================================== */
+    .editorial-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .editorial-container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .editorial-article h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 42px 0 14px;
+      line-height: 1.25;
+    }
+
+    .editorial-article h2:first-child {
+      margin-top: 0;
+    }
+
+    .editorial-article h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #d1fae5;
+      margin: 26px 0 10px;
+    }
+
+    .editorial-article p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.78;
+      margin-bottom: 16px;
+    }
+
+    .editorial-article ul, .editorial-article ol {
+      margin: 12px 0 20px 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .editorial-article li {
+      margin-bottom: 8px;
+    }
+
+    .editorial-article strong {
+      color: var(--text-primary);
+    }
+
+    .editorial-callout {
+      margin: 24px 0;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.06);
+      border-left: 3px solid var(--emerald);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+    }
+
+    .ref-table-wrap {
+      overflow-x: auto;
+      margin: 24px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .ref-table th {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ref-table td {
+      padding: 11px 16px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE ACCORDION FAQ (10 QUESTIONS)
+       ========================================================================== */
+    .faq-section {
+      padding: 56px 0 64px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 18px 22px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      color: var(--emerald);
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      color: var(--amber);
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 22px 20px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      border-top: 1px solid rgba(246, 244, 239, 0.04);
+      padding-top: 14px;
+    }
+
+    /* ==========================================================================
+       9. MULTI-COLUMN FOOTER & TOAST
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #050807;
+      padding: 56px 0 36px;
+      margin-top: 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-top: 14px;
+      max-width: 310px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-col a:hover {
+      color: var(--emerald);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--emerald);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .offset-controls {
+        grid-template-columns: 1fr;
+      }
+      .chrono-ring-panel {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .ring-wrap {
+        margin: 0 auto;
+      }
+      .meta-badges {
+        justify-content: center;
+      }
+      .steps-grid, .features-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .ymd-trio {
+        gap: 8px;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="AgeCalc Home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Custom Minimalist Sundial / Hourglass Monogram -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5" stroke="#10b981"/>
+            <path d="M8.5 6.5h7l-3.5 5.5 3.5 5.5h-7l3.5-5.5-3.5-5.5z" stroke="#f59e0b"/>
+            <line x1="12" y1="2.5" x2="12" y2="4.5" stroke="#f6f4ef"/>
+            <line x1="12" y1="19.5" x2="12" y2="21.5" stroke="#f6f4ef"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">AgeCalc</span>
+          <span class="brand-tag">AgeStudio Horology</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#filters-bar">Modes &amp; Filters</a>
+        <a href="#features">Life Milestones</a>
+        <a href="#age-guide">Age Guide</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#calculator" class="btn-primary">Calculate Age</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Calendar-Exact Chronological Engine
+        </div>
+        <h1>Calculate your exact age <span>down to the day</span></h1>
+        <p class="hero-sub">
+          Precision age, birthday countdown, date-to-date duration, and age gap calculator engineered with true calendar month-length &amp; leap-year arithmetic. Instant results with zero server tracking.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#calculator" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Calculate Your Age
+          </a>
+          <a href="#age-guide" class="btn-secondary">Read Calendar Math Guide</a>
+        </div>
+
+        <div class="trust-pills">
+          <span class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Years, Months &amp; Days
+          </span>
+          <span class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Birthday Countdown
+          </span>
+          <span class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Date Duration &amp; Age Gap
+          </span>
+          <span class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            100% Private
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADSTERRA SLOT 1: TOP LEADERBOARD (728x90 Desktop / Responsive Mobile)
+         ====================================================================== -->
+    <div class="container">
+      <div class="ad-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div id="ad-slot-top" class="ad-slot-inner">
+          <!-- PASTE ADSTERRA 728x90 LEADERBOARD / RESPONSIVE BANNER SCRIPT HERE -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MAIN INTERACTIVE CALCULATOR WORKSPACE
+         ====================================================================== -->
+    <section id="calculator" class="workspace-section">
+      <div class="container">
+        <div class="workspace-shell">
+          <!-- Multi-Mode Tabs -->
+          <div class="mode-tabs" role="tablist" aria-label="Calculator Modes">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="exact-age">
+              <span>Exact Age &amp; Birthday</span>
+              <span class="tab-badge">Y/M/D</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="date-span">
+              <span>Date Duration &amp; Offset</span>
+              <span class="tab-badge">SPAN</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="age-gap">
+              <span>Age Difference &amp; Gap</span>
+              <span class="tab-badge">COMPARE</span>
+            </button>
+          </div>
+
+          <!-- Smart Filters & Display Controls -->
+          <div id="filters-bar" class="filter-ribbon">
+            <div class="filter-group">
+              <span class="filter-caption">Day Count:</span>
+              <div class="pill-toggle" role="group" aria-label="Calendar Day Type">
+                <button type="button" class="pill-btn active" data-filter="dayMode" data-val="calendar">All Calendar Days</button>
+                <button type="button" class="pill-btn" data-filter="dayMode" data-val="business">Business Days Only</button>
+              </div>
+
+              <div class="pill-toggle" role="group" aria-label="End Date Inclusion">
+                <button type="button" class="pill-btn active" data-filter="inclusive" data-val="exclusive">Exclude End Date</button>
+                <button type="button" class="pill-btn" data-filter="inclusive" data-val="inclusive">Include End Date (+1d)</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-caption">Unit View:</span>
+              <div class="pill-toggle" role="group" aria-label="Unit Granularity Filter">
+                <button type="button" class="pill-btn active" data-filter="granularity" data-val="all">All Units</button>
+                <button type="button" class="pill-btn" data-filter="granularity" data-val="ymd">Y/M/D Focus</button>
+                <button type="button" class="pill-btn" data-filter="granularity" data-val="days">Days &amp; Weeks</button>
+                <button type="button" class="pill-btn" data-filter="granularity" data-val="time">Hours &amp; Mins</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace Grid -->
+          <div class="workspace-grid">
+            <!-- LEFT PANE: INPUTS -->
+            <div class="input-pane">
+              <div>
+                <!-- TAB 1 INPUTS -->
+                <div id="panel-exact-age" class="mode-panel">
+                  <h2 class="panel-title">Birth Date &amp; Target Chronology</h2>
+                  <p class="panel-desc">Enter a date of birth and optional birth time to calculate exact age on today's date or any past/future cutoff date.</p>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="dob-date">Date of Birth</label>
+                      <input type="date" id="dob-date" class="date-input" />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="dob-time">Birth Time <span class="opt">Optional</span></label>
+                      <input type="time" id="dob-time" class="date-input" value="00:00" />
+                    </div>
+
+                    <div class="form-group full">
+                      <label class="form-label" for="target-date">Age As Of / Target Date</label>
+                      <input type="date" id="target-date" class="date-input" />
+                      <div class="quick-date-row">
+                        <button type="button" class="chip-btn" data-preset="today">Today</button>
+                        <button type="button" class="chip-btn" data-preset="next-jan1">Jan 1, 2027</button>
+                        <button type="button" class="chip-btn" data-preset="end-year">Dec 31, 2026</button>
+                        <button type="button" class="chip-btn" data-preset="plus-10y">+10 Years</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 2 INPUTS -->
+                <div id="panel-date-span" class="mode-panel" hidden>
+                  <h2 class="panel-title">Date-to-Date Span &amp; Deadline Offset</h2>
+                  <p class="panel-desc">Measure the exact duration between two calendar dates, or add/subtract time units to project a deadline.</p>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="span-start">Start Date</label>
+                      <input type="date" id="span-start" class="date-input" />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="span-end">End Date</label>
+                      <input type="date" id="span-end" class="date-input" />
+                    </div>
+                  </div>
+
+                  <div class="offset-box">
+                    <div class="offset-header">
+                      <span>Quick Deadline Calculator (From Start Date)</span>
+                      <button type="button" class="chip-btn" id="apply-offset-btn">Apply to End Date</button>
+                    </div>
+                    <div class="offset-controls">
+                      <select id="offset-op" class="select-input" aria-label="Add or Subtract">
+                        <option value="add">+ Add</option>
+                        <option value="sub">- Sub</option>
+                      </select>
+                      <input type="number" id="offset-qty" class="date-input" value="90" min="0" max="99999" aria-label="Quantity" />
+                      <select id="offset-unit" class="select-input" aria-label="Time Unit">
+                        <option value="days">Days</option>
+                        <option value="weeks">Weeks</option>
+                        <option value="months">Months</option>
+                        <option value="years">Years</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 3 INPUTS -->
+                <div id="panel-age-gap" class="mode-panel" hidden>
+                  <h2 class="panel-title">Age Difference &amp; Comparison</h2>
+                  <p class="panel-desc">Compare two birth dates to compute the exact chronological gap in years, months, days, and total days.</p>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="person-a-name">Person A Label</label>
+                      <input type="text" id="person-a-name" class="text-input" value="Person A" maxlength="24" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="person-a-dob">Person A Birth Date</label>
+                      <input type="date" id="person-a-dob" class="date-input" />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="person-b-name">Person B Label</label>
+                      <input type="text" id="person-b-name" class="text-input" value="Person B" maxlength="24" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="person-b-dob">Person B Birth Date</label>
+                      <input type="date" id="person-b-dob" class="date-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Validation Warning Banner -->
+                <div id="validation-banner" class="validation-banner" role="alert" style="margin-top: 16px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span id="validation-text">Target date precedes birth date.</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-bar">
+                <button type="button" id="btn-calculate" class="btn-primary">Calculate</button>
+                <button type="button" id="btn-today" class="btn-secondary">Today Shortcut</button>
+                <button type="button" id="btn-copy" class="btn-secondary btn-amber">Copy Summary</button>
+                <button type="button" id="btn-reset" class="btn-secondary">Reset</button>
+              </div>
+            </div>
+
+            <!-- RIGHT PANE: CHRONO TELEMETRY OUTPUT -->
+            <div class="output-pane" aria-live="polite">
+              <!-- Primary Y/M/D Breakdown Card -->
+              <div class="hero-readout">
+                <div class="readout-top">
+                  <span class="readout-kicker" id="readout-kicker">Exact Chronological Age</span>
+                  <button type="button" id="live-tick-toggle" class="live-toggle" title="Toggle live ticking seconds counter">
+                    <span class="pulse-dot"></span>
+                    <span id="live-toggle-label">Live Seconds: ON</span>
+                  </button>
+                </div>
+
+                <div class="ymd-trio">
+                  <div class="ymd-card">
+                    <div class="ymd-val" id="out-years">0</div>
+                    <div class="ymd-lbl">Years</div>
+                  </div>
+                  <div class="ymd-card">
+                    <div class="ymd-val" id="out-months">0</div>
+                    <div class="ymd-lbl">Months</div>
+                  </div>
+                  <div class="ymd-card">
+                    <div class="ymd-val" id="out-days">0</div>
+                    <div class="ymd-lbl">Days</div>
+                  </div>
+                </div>
+
+                <div class="live-seconds-strip">
+                  <span id="out-headline-note">Calendar-exact interval calculation</span>
+                  <span class="live-seconds-val" id="out-live-seconds">0 seconds</span>
+                </div>
+              </div>
+
+              <!-- Signature Visual Element: Chrono Progress Ring & Next Birthday Countdown -->
+              <div class="chrono-ring-panel" id="chrono-ring-panel">
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 104 104" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="chronoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#10b981" />
+                        <stop offset="100%" stop-color="#f59e0b" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-bg" cx="52" cy="52" r="46" />
+                    <circle class="ring-progress" id="ring-progress-circle" cx="52" cy="52" r="46" />
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-pct" id="ring-pct-text">0%</span>
+                    <span class="ring-sub" id="ring-sub-label">Year Cycle</span>
+                  </div>
+                </div>
+
+                <div class="bday-details">
+                  <h3 id="ring-panel-title">Next Birthday Countdown</h3>
+                  <div class="bday-countdown-text" id="bday-countdown-main">-- months, -- days remaining</div>
+                  <div class="meta-badges" id="meta-badges-row">
+                    <span class="meta-badge">Born: <strong id="meta-born-day">--</strong></span>
+                    <span class="meta-badge">Western: <strong id="meta-zodiac-west">--</strong></span>
+                    <span class="meta-badge">Chinese: <strong id="meta-zodiac-cn">--</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unit Granularity Cards -->
+              <div class="metrics-grid" id="metrics-grid">
+                <div class="metric-card" data-unit-group="days">
+                  <span class="metric-label" id="lbl-total-days">Total Calendar Days</span>
+                  <span class="metric-value" id="val-total-days">0</span>
+                </div>
+                <div class="metric-card" data-unit-group="days">
+                  <span class="metric-label">Total Weeks + Days</span>
+                  <span class="metric-value" id="val-total-weeks">0 wks</span>
+                </div>
+                <div class="metric-card" data-unit-group="ymd">
+                  <span class="metric-label">Total Completed Months</span>
+                  <span class="metric-value" id="val-total-months">0</span>
+                </div>
+                <div class="metric-card" data-unit-group="days">
+                  <span class="metric-label">Business Days (Mon–Fri)</span>
+                  <span class="metric-value" id="val-business-days">0</span>
+                </div>
+                <div class="metric-card" data-unit-group="time">
+                  <span class="metric-label">Total Hours</span>
+                  <span class="metric-value" id="val-total-hours">0</span>
+                </div>
+                <div class="metric-card" data-unit-group="time">
+                  <span class="metric-label">Total Minutes</span>
+                  <span class="metric-value" id="val-total-minutes">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved Profiles & History Strip (LocalStorage) -->
+          <div class="saved-bar">
+            <div class="saved-top">
+              <div class="saved-title-group">
+                <span class="saved-title">Saved Profiles &amp; Checks (Max 6)</span>
+                <div class="pill-toggle" role="group" aria-label="Filter Saved Profiles">
+                  <button type="button" class="pill-btn active" data-saved-filter="all">All Saved</button>
+                  <button type="button" class="pill-btn" data-saved-filter="exact-age">Birthdays</button>
+                  <button type="button" class="pill-btn" data-saved-filter="date-span">Date Spans</button>
+                </div>
+              </div>
+
+              <form id="save-profile-form" class="save-form">
+                <input type="text" id="profile-label-input" class="text-input" placeholder="e.g., Self, Passport Check" maxlength="28" required />
+                <button type="submit" class="btn-secondary">Save Current</button>
+              </form>
+            </div>
+
+            <div class="saved-list" id="saved-profiles-list">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADSTERRA SLOT 2: MID-PAGE NATIVE / RESPONSIVE BANNER
+         ====================================================================== -->
+    <div class="container">
+      <div class="ad-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div id="ad-slot-mid-native" class="ad-slot-inner">
+          <!-- PASTE ADSTERRA NATIVE BANNER OR 728x90 SCRIPT HERE -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         8-CARD FEATURE GRID
+         ====================================================================== -->
+    <section id="features" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Precision Engineering</span>
+          <h2 class="section-title">Built for exact dates &amp; effortless planning</h2>
+          <p class="section-lead">Everything you need for exact age verification, official eligibility cutoffs, deadline forecasting, and milestone tracking in one fast browser utility.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Calendar-Accurate Y/M/D Math</h3>
+            <p>Walks true Gregorian calendar boundaries—respecting 28, 29, 30, and 31-day months rather than crude 365.25-day division approximations.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Next Birthday Countdown</h3>
+            <p>Visualizes your current year completion ring alongside the exact months, days, and live ticking seconds remaining until your next birthday.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+            <h3>Date-to-Date Span &amp; Offset</h3>
+            <p>Measure elapsed time between any two dates or add and subtract days, weeks, months, or years to pinpoint exam and warranty deadlines.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Age Difference Finder</h3>
+            <p>Compare two birth dates side by side to determine who is older and by how many exact years, months, and total calendar days.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h3>Business vs. Calendar Days</h3>
+            <p>Switch seamlessly between all calendar days and Monday-through-Friday working days, plus inclusive or exclusive end-date counting.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Born Day &amp; Zodiac Info</h3>
+            <p>Instantly reveals the exact weekday you were born (e.g., Wednesday) along with your Western astrological sign and Chinese zodiac animal.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            </div>
+            <h3>Saved Date Profiles</h3>
+            <p>Store up to six named family birthdays or recurring eligibility date checks right inside your browser for instant one-click recall.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Zero Server Tracking</h3>
+            <p>All date computations happen strictly in client-side JavaScript. Your personal birth dates never leave your device or touch a database.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3-STEP VISUAL GUIDE
+         ====================================================================== -->
+    <section class="section-block" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Workflow</span>
+          <h2 class="section-title">Three steps. That's it.</h2>
+          <p class="section-lead">Designed for speed—every field updates your chronological telemetry in real time without page reloads.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Choose a date of birth or target date</h3>
+            <p>Pick your birth date (and optional birth time) or switch tabs to enter a start/end span or two comparison birth dates.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Apply duration, calendar, or unit filters</h3>
+            <p>Toggle Business Days Only, include or exclude the end date, or focus on specific units such as Y/M/D, weeks, or hours.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>View exact age, countdown, or copy summary</h3>
+            <p>Inspect your live ticking age, birthday progress ring, and weekday metadata, then copy a clean formatted summary with one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LONG-FORM EDITORIAL SEO GUIDE (2,000+ WORDS)
+         ====================================================================== -->
+    <section id="age-guide" class="editorial-section">
+      <div class="container editorial-container">
+        <article class="editorial-article">
+          <span class="section-kicker">Chronological Reference &amp; Methodology</span>
+          <h2>The Complete Guide to Exact Calendar Age &amp; Date Difference Math</h2>
+          <p>
+            Calculating a person's exact age or the precise span between two calendar dates seems deceptively simple at first glance. Most people instinctively subtract birth year from the current year, or divide a total number of days by 365. Yet in legal applications, civil service exams, school admissions, insurance underwriting, and project scheduling, approximations introduce subtle off-by-one or multi-day errors that can invalidate an application or misalign a critical deadline.
+          </p>
+          <p>
+            Understanding how the Gregorian calendar handles irregular month lengths, leap years, inclusive versus exclusive day boundaries, and business-day exclusions ensures your date calculations remain airtight in every scenario.
+          </p>
+
+          <h2>Why True Calendar Age Differs from Dividing Days by 365.25</h2>
+          <p>
+            A common shortcut in spreadsheets and basic scripts is to subtract two timestamps, convert milliseconds into days, and divide by <strong>365.25</strong> (the average length of a Julian year) or <strong>365.2425</strong> (the average length of a Gregorian year). While useful for rough astronomical estimates, fractional-year division fails to match human and legal age conventions.
+          </p>
+          <p>
+            In standard chronological convention, a person turns one year older on the exact calendar anniversary of their birth—regardless of whether the preceding twelve months contained 365 days or 366 days. Similarly, a calendar month is not a uniform 30.4375-day block; it is a discrete calendar unit ranging from 28 to 31 days.
+          </p>
+
+          <div class="editorial-callout">
+            <strong>Calendar-Walk Algorithm Principle:</strong> To compute exact age in <em>Years, Months, and Days</em>, AgeCalc first advances whole calendar years from the start date without exceeding the target date, then advances whole calendar months, and finally counts the exact remaining integer days within the final partial month.
+          </div>
+
+          <h3>Step-by-Step Example of Irregular Month Lengths</h3>
+          <p>
+            Consider someone born on <strong>January 31, 2000</strong>, checking their exact age on <strong>March 1, 2026</strong>:
+          </p>
+          <ul>
+            <li><strong>Completed Years:</strong> From January 31, 2000 to January 31, 2026 equals exactly <strong>26 completed years</strong>.</li>
+            <li><strong>Completed Months:</strong> Advancing one calendar month from January 31, 2026 lands on the end of February 2026. Because 2026 is not a leap year, February ends on February 28, 2026—completing <strong>1 full calendar month</strong>.</li>
+            <li><strong>Remaining Days:</strong> From February 28, 2026 to March 1, 2026 is exactly <strong>1 remaining day</strong>.</li>
+            <li><strong>Final Result:</strong> 26 years, 1 month, and 1 day—a precision result that fractional division (which yields ~26.082 years, or roughly 26 years, 0 months, and 30 days) distorts by nearly an entire month.</li>
+          </ul>
+
+          <h2>Leap Years and February 29 Birthdays Explained</h2>
+          <p>
+            Under the Gregorian calendar, a leap year occurs every four years to keep the calendar year synchronized with the Earth's revolution around the Sun—except for century years not divisible by 400. Thus, 2000 and 2024 were leap years, whereas 1900 was not, and 2026 is a standard 365-day year.
+          </p>
+          <p>
+            For individuals born on <strong>February 29</strong> ("leaplings"), two practical questions arise: when does their legal age increment during common years, and how many days remain until their next birthday?
+          </p>
+          <ol>
+            <li><strong>Legal Age Increment in Common Years:</strong> In the United States, the United Kingdom, and most Commonwealth jurisdictions, statutory law treats a February 29 birth date as completing each full year of life at the end of February 28 (or the start of March 1) in non-leap years. AgeCalc follows this exact boundary so eligibility checks on March 1 accurately reflect a completed year of age.</li>
+            <li><strong>Next Birthday Countdown:</strong> During common years, AgeCalc calculates the countdown to your annual birthday observance (February 28 / March 1 boundary) while simultaneously tracking the true four-year leap cycle so your progress ring never stalls or displays invalid dates.</li>
+          </ol>
+
+          <!-- ================================================================
+               ADSTERRA SLOT 3: IN-ARTICLE BANNER (728x90 / 300x250)
+               ================================================================ -->
+          <div class="ad-wrapper" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            <div id="ad-slot-article" class="ad-slot-inner">
+              <!-- PASTE ADSTERRA IN-CONTENT 728x90 OR 300x250 BANNER SCRIPT HERE -->
+            </div>
+          </div>
+
+          <h2>Checking Exact Age for Official Applications, Exams &amp; Retirement Cutoffs</h2>
+          <p>
+            Official forms rarely ask for your rounded age. Instead, government portals, university admissions offices, sports leagues, and pension administrators specify a fixed <strong>"Age As Of" cutoff date</strong>—for example, <em>"Candidate must be at least 18 years old and not more than 27 years old as of August 1, 2026."</em>
+          </p>
+          <p>
+            Using the <strong>Age As Of / Target Date</strong> field in AgeCalc allows you to verify eligibility down to the single day before submitting an application:
+          </p>
+          <ul>
+            <li><strong>School &amp; Youth Sports Cutoffs:</strong> Youth athletics and kindergarten admissions frequently enforce strict birth-date windows (such as September 1 or January 1). Entering the league's cutoff date immediately confirms whether a child falls within the required age bracket.</li>
+            <li><strong>Civil Service &amp; Competitive Examinations:</strong> Public-sector recruitment notices define minimum and maximum age limits on a published reference date. Checking exact years, months, and days eliminates guesswork when a candidate is within days of an upper age limit.</li>
+            <li><strong>Passport, Visa &amp; Minor Travel Rules:</strong> Airline infant lap-seat rules (under 24 months on the date of return flight) and minor passport validity rules (under age 16 at time of issuance) depend on your exact age on the travel or application date, not the booking date.</li>
+            <li><strong>Retirement &amp; Pension Milestones:</strong> Social security and occupational pension schemes often calculate full retirement age in both years and months (such as 66 years and 10 months, or 67 years). Setting the target date to your projected retirement date lets you verify the exact month and day you qualify.</li>
+          </ul>
+
+          <h2>Common Chronological Milestones &amp; Time Conversions</h2>
+          <p>
+            Beyond standard birthdays, many people track major numeric milestones—such as their 10,000th day alive, 1 billionth second, or half-billionth minute. The reference table below outlines standard chronological benchmarks and exact unit relationships used by the AgeCalc engine.
+          </p>
+
+          <div class="ref-table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Milestone / Unit</th>
+                  <th>Exact Duration</th>
+                  <th>Approximate Calendar Equivalent</th>
+                  <th>Common Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>10,000 Days</strong></td>
+                  <td class="mono">10,000 days</td>
+                  <td>~27 years, 4 months, 16 days</td>
+                  <td>Personal life milestone celebration</td>
+                </tr>
+                <tr>
+                  <td><strong>15,000 Days</strong></td>
+                  <td class="mono">15,000 days</td>
+                  <td>~41 years, 1 month, 2 days</td>
+                  <td>Mid-career &amp; life reflection benchmark</td>
+                </tr>
+                <tr>
+                  <td><strong>20,000 Days</strong></td>
+                  <td class="mono">20,000 days</td>
+                  <td>~54 years, 9 months, 3 days</td>
+                  <td>Pre-retirement &amp; health milestone</td>
+                </tr>
+                <tr>
+                  <td><strong>1 Billion Seconds</strong></td>
+                  <td class="mono">1,000,000,000 sec</td>
+                  <td>~31 years, 8 months, 8 days</td>
+                  <td>Scientific &amp; horological curiosity</td>
+                </tr>
+                <tr>
+                  <td><strong>Standard Work Year</strong></td>
+                  <td class="mono">260–262 weekdays</td>
+                  <td>52 weeks + 1 or 2 days</td>
+                  <td>Payroll, contract &amp; PTO accrual</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Calculating Date Intervals, Notice Periods &amp; Business Days</h2>
+          <p>
+            When switching to the <strong>Date Duration &amp; Offset</strong> mode, two subtle rules govern professional and legal date math: <strong>End-Date Inclusion</strong> and <strong>Business-Day Filtering</strong>.
+          </p>
+          <h3>Inclusive vs. Exclusive Date Counting</h3>
+          <p>
+            Suppose a project begins on Monday, November 2, 2026, and concludes on Friday, November 6, 2026. If you subtract the start date from the end date (<code>6 - 2 = 4</code>), you get <strong>4 elapsed nights or 24-hour intervals</strong> (Exclusive mode). This is how hotel stays, rental car days, and age differences are measured.
+          </p>
+          <p>
+            However, if you are counting active workdays, festival pass validity, or paid leave from Monday through Friday, both Monday and Friday are active days—meaning the span covers <strong>5 calendar days</strong> (Inclusive mode, or <code>End - Start + 1</code>). AgeCalc provides a one-click filter at the top of the workspace so you can toggle between Exclusive and Inclusive totals instantly.
+          </p>
+          <h3>Business Days (Monday–Friday) vs. Calendar Days</h3>
+          <p>
+            Contracts, shipping estimates, banking clearing windows, and employment notice periods frequently specify durations in <em>business days</em> or <em>working days</em> rather than calendar days. When you enable the <strong>Business Days Only</strong> filter, AgeCalc scans every day in your interval and excludes Saturdays and Sundays—allowing you to see both the raw calendar length and the true weekday workload side by side.
+          </p>
+
+          <h2>Comparing Age Differences Between Two People</h2>
+          <p>
+            The <strong>Age Difference &amp; Gap</strong> mode solves a classic calendar asymmetry: the age gap between two people expressed in years, months, and days can vary slightly depending on which birth date serves as the anchor. By calculating the true calendar interval directly from the older person's birth date to the younger person's birth date, AgeCalc produces an unambiguous, exact chronological gap—plus the total difference in days and weeks—ideal for sibling comparisons, relationship milestones, and generational research.
+          </p>
+
+          <h2>How Client-Side Browser Math Protects Your Personal Privacy</h2>
+          <p>
+            A full date of birth—especially when paired with a name or location—is a sensitive piece of personally identifiable information (PII) often used in identity verification. Many online calculators transmit your inputs to backend servers for logging or analytics.
+          </p>
+          <p>
+            AgeCalc is architected as a <strong>zero-backend, pure client-side utility</strong>. Every date calculation, weekday lookup, zodiac mapping, and live second tick executes locally inside your browser's JavaScript engine. Even when you save up to six profiles for convenience, those entries are stored exclusively in your own device's browser <code>localStorage</code> and can be deleted with a single click at any time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE ACCORDION FAQ (10 QUESTIONS)
+         ====================================================================== -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Answers &amp; Edge Cases</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-lead">Clear answers on leap-year rules, official age cutoffs, business-day filters, and browser privacy.</p>
+        </div>
+
+        <div class="faq-list" id="faq-accordion">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>1. How is my exact age calculated in years, months, and days?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                AgeCalc counts full completed calendar years from your birth date to the target date, then full completed calendar months, and finally the exact remaining days in the current partial month. Because each calendar month's actual length (28, 29, 30, or 31 days) is respected, your age matches legal and civil records rather than rough 365.25-day averages.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>2. How does the calculator handle February 29 leap year birthdays?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                In non-leap years, a person born on February 29 completes each full year of life once February 28 passes (recognizing March 1 as the legal anniversary in most jurisdictions). During leap years, the anniversary falls on February 29. The birthday countdown automatically calculates the exact days remaining to your next valid birthday observance.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>3. What is the difference between exact age and rounded age?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                In everyday conversation, someone who is 29 years and 11 months old might say they are "almost 30," while insurance tables sometimes use "age nearest birthday." Official government forms, exams, and legal contracts almost always require <strong>exact completed age</strong> (29 years), which is the primary figure displayed by AgeCalc.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>4. How can I check my age for a school, exam, or retirement cutoff date?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                In the <strong>Exact Age &amp; Birthday</strong> tab, enter your Date of Birth and then change the <strong>Age As Of / Target Date</strong> field to the official cutoff date specified in your exam notice, school admission rule, or pension schedule. The calculator immediately displays your exact age on that specific date.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>5. How do I add or subtract days, weeks, months, or years from a date?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Switch to the <strong>Date Duration &amp; Offset</strong> tab, choose your Start Date, select <em>+ Add</em> or <em>- Sub</em> in the Quick Deadline Calculator box, enter your number of days, weeks, months, or years, and click <strong>Apply to End Date</strong> to see the exact resulting calendar date and weekday.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>6. What does the Business Days Only filter exclude?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Enabling <strong>Business Days Only</strong> filters out all Saturdays and Sundays across your chosen date range, counting only Monday-through-Friday working days. Note that regional public holidays are not automatically excluded because holiday calendars vary by country and industry.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>7. When should I use "Include End Date (+1d)" vs. "Exclude End Date"?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Use <strong>Exclude End Date</strong> when measuring elapsed 24-hour intervals, nights stayed, or chronological age (e.g., May 1 to May 2 is 1 day elapsed). Use <strong>Include End Date (+1d)</strong> when counting active calendar days such as paid vacation leave, event passes, or inclusive contract periods where both the first and last dates count.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>8. Does entering my Birth Time improve accuracy?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. While calendar years, months, and days are determined by calendar dates, entering your exact <strong>Birth Time (HH:MM)</strong> refines the total hours, total minutes, and live ticking seconds counter to match your actual moment of birth in your local time zone.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>9. How do I find the exact age gap between two people?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Click the <strong>Age Difference &amp; Gap</strong> tab, enter optional labels (such as sibling or partner names) and both birth dates. AgeCalc automatically identifies who is older and displays the exact age difference in years, months, days, total weeks, and total days.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>10. Are my birth dates or saved profiles private?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                100%. AgeCalc performs all calculations locally in your web browser without sending any dates to a remote server. Saved profiles are kept strictly in your browser's local storage on your own device and can be removed at any time using the delete button on each saved chip.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADSTERRA SLOT 4: FOOTER BANNER
+         ====================================================================== -->
+    <div class="container">
+      <div class="ad-wrapper" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div id="ad-slot-footer" class="ad-slot-inner">
+          <!-- PASTE ADSTERRA FOOTER 728x90 / RESPONSIVE BANNER SCRIPT HERE -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       MULTI-COLUMN FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9.5" stroke="#10b981"/>
+                <path d="M8.5 6.5h7l-3.5 5.5 3.5 5.5h-7l3.5-5.5-3.5-5.5z" stroke="#f59e0b"/>
+              </svg>
+            </span>
+            <span>
+              <span class="brand-name">AgeCalc</span>
+              <span class="brand-tag">AgeStudio Horology</span>
+            </span>
+          </a>
+          <p>
+            Precision in-browser age, birthday countdown, and date difference utility. Engineered for calendar-accurate arithmetic and total user privacy.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Calculator Modes</h4>
+          <ul>
+            <li><a href="#calculator" data-jump-mode="exact-age">Exact Age Calculator</a></li>
+            <li><a href="#calculator" data-jump-mode="exact-age">Next Birthday Countdown</a></li>
+            <li><a href="#calculator" data-jump-mode="date-span">Date-to-Date Span</a></li>
+            <li><a href="#calculator" data-jump-mode="date-span">Add / Subtract Days</a></li>
+            <li><a href="#calculator" data-jump-mode="age-gap">Age Difference Finder</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Reference &amp; Guides</h4>
+          <ul>
+            <li><a href="#features">Chronological Features</a></li>
+            <li><a href="#age-guide">Calendar vs. 365.25 Math</a></li>
+            <li><a href="#age-guide">Leap Year &amp; Feb 29 Rules</a></li>
+            <li><a href="#age-guide">Official Cutoff Guide</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Privacy &amp; Accuracy</h4>
+          <ul>
+            <li>100% Client-Side Computation</li>
+            <li>Zero Server Data Retention</li>
+            <li>Gregorian Calendar Standard</li>
+            <li>Local Device Storage Only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> AgeCalc Studio. All rights reserved.</span>
+        <span>For informational and planning purposes; verify statutory cutoffs with issuing authorities.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied summary to clipboard</div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT CHRONOLOGICAL ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. STATE & CONSTANTS
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = 'AgeCalc_saved_profiles_v1';
+      const MAX_PROFILES = 6;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 46; // ~289.0265
+
+      const state = {
+        mode: 'exact-age',         // 'exact-age' | 'date-span' | 'age-gap'
+        dayMode: 'calendar',       // 'calendar' | 'business'
+        inclusive: 'exclusive',    // 'exclusive' | 'inclusive'
+        granularity: 'all',        // 'all' | 'ymd' | 'days' | 'time'
+        savedFilter: 'all',        // 'all' | 'exact-age' | 'date-span'
+        liveTick: true,
+        lastSummaryText: '',
+        activeAnchorTimestamp: null
+      };
+
+      const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const CHINESE_ZODIAC = [
+        'Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake',
+        'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const els = {
+        modeTabs: document.querySelectorAll('.mode-tab'),
+        modePanels: {
+          'exact-age': document.getElementById('panel-exact-age'),
+          'date-span': document.getElementById('panel-date-span'),
+          'age-gap': document.getElementById('panel-age-gap')
+        },
+        pillBtns: document.querySelectorAll('.pill-btn[data-filter]'),
+        savedFilterBtns: document.querySelectorAll('.pill-btn[data-saved-filter]'),
+
+        // Tab 1 Inputs
+        dobDate: document.getElementById('dob-date'),
+        dobTime: document.getElementById('dob-time'),
+        targetDate: document.getElementById('target-date'),
+        presetBtns: document.querySelectorAll('[data-preset]'),
+
+        // Tab 2 Inputs
+        spanStart: document.getElementById('span-start'),
+        spanEnd: document.getElementById('span-end'),
+        offsetOp: document.getElementById('offset-op'),
+        offsetQty: document.getElementById('offset-qty'),
+        offsetUnit: document.getElementById('offset-unit'),
+        applyOffsetBtn: document.getElementById('apply-offset-btn'),
+
+        // Tab 3 Inputs
+        personAName: document.getElementById('person-a-name'),
+        personADob: document.getElementById('person-a-dob'),
+        personBName: document.getElementById('person-b-name'),
+        personBDob: document.getElementById('person-b-dob'),
+
+        // Controls & Alerts
+        validationBanner: document.getElementById('validation-banner'),
+        validationText: document.getElementById('validation-text'),
+        btnCalculate: document.getElementById('btn-calculate'),
+        btnToday: document.getElementById('btn-today'),
+        btnCopy: document.getElementById('btn-copy'),
+        btnReset: document.getElementById('btn-reset'),
+        liveTickToggle: document.getElementById('live-tick-toggle'),
+        liveToggleLabel: document.getElementById('live-toggle-label'),
+
+        // Outputs
+        readoutKicker: document.getElementById('readout-kicker'),
+        outYears: document.getElementById('out-years'),
+        outMonths: document.getElementById('out-months'),
+        outDays: document.getElementById('out-days'),
+        outHeadlineNote: document.getElementById('out-headline-note'),
+        outLiveSeconds: document.getElementById('out-live-seconds'),
+
+        // Ring & Countdown
+        ringProgressCircle: document.getElementById('ring-progress-circle'),
+        ringPctText: document.getElementById('ring-pct-text'),
+        ringSubLabel: document.getElementById('ring-sub-label'),
+        ringPanelTitle: document.getElementById('ring-panel-title'),
+        bdayCountdownMain: document.getElementById('bday-countdown-main'),
+        metaBadgesRow: document.getElementById('meta-badges-row'),
+        metaBornDay: document.getElementById('meta-born-day'),
+        metaZodiacWest: document.getElementById('meta-zodiac-west'),
+        metaZodiacCn: document.getElementById('meta-zodiac-cn'),
+
+        // Granularity Cards
+        metricCards: document.querySelectorAll('.metric-card'),
+        lblTotalDays: document.getElementById('lbl-total-days'),
+        valTotalDays: document.getElementById('val-total-days'),
+        valTotalWeeks: document.getElementById('val-total-weeks'),
+        valTotalMonths: document.getElementById('val-total-months'),
+        valBusinessDays: document.getElementById('val-business-days'),
+        valTotalHours: document.getElementById('val-total-hours'),
+        valTotalMinutes: document.getElementById('val-total-minutes'),
+
+        // Saved Profiles
+        saveProfileForm: document.getElementById('save-profile-form'),
+        profileLabelInput: document.getElementById('profile-label-input'),
+        savedProfilesList: document.getElementById('saved-profiles-list'),
+
+        // Misc
+        toast: document.getElementById('toast'),
+        footerYear: document.getElementById('footer-year')
+      };
+
+      /* ----------------------------------------------------------------------
+         3. DATE & CALENDAR UTILITY FUNCTIONS
+         ---------------------------------------------------------------------- */
+      function toISODateString(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseLocalDate(isoStr, timeStr = '00:00') {
+        if (!isoStr) return null;
+        const [y, m, d] = isoStr.split('-').map(Number);
+        if (!y || !m || !d) return null;
+        const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+        const dt = new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+        // Guard against invalid dates
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return dt;
+      }
+
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+      }
+
+      function daysInMonth(year, monthIndex) {
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      /**
+       * Exact Gregorian calendar difference (Years, Months, Days) between startDate and endDate.
+       * Assumes startDate <= endDate (date-only comparison).
+       */
+      function getCalendarYMD(start, end) {
+        let years = end.getFullYear() - start.getFullYear();
+        let months = end.getMonth() - start.getMonth();
+        let days = end.getDate() - start.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonthIdx = (end.getMonth() - 1 + 12) % 12;
+          const prevMonthYear = end.getMonth() === 0 ? end.getFullYear() - 1 : end.getFullYear();
+          const dim = daysInMonth(prevMonthYear, prevMonthIdx);
+          // Clamp start day if start day exceeded previous month's length (e.g., Jan 31 -> Feb 28)
+          const effectiveStartDay = Math.min(start.getDate(), dim);
+          days = end.getDate() + (dim - effectiveStartDay);
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        return { years: Math.max(0, years), months: Math.max(0, months), days: Math.max(0, days) };
+      }
+
+      /**
+       * Exact whole calendar days between two local midnight dates (UTC noon normalized to avoid DST skew).
+       */
+      function getExactCalendarDays(start, end) {
+        const utcStart = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+        const utcEnd = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+        return Math.round((utcEnd - utcStart) / 86400000);
+      }
+
+      /**
+       * Count Monday-Friday business days between start and end.
+       */
+      function getBusinessDays(start, end, includeEnd) {
+        const s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+        const e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+        if (s > e) return 0;
+
+        const cursor = new Date(s);
+        let count = 0;
+        while (includeEnd ? cursor <= e : cursor < e) {
+          const day = cursor.getDay();
+          if (day !== 0 && day !== 6) count++;
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        return count;
+      }
+
+      function getWesternZodiac(month1Based, day) {
+        if ((month1Based === 3 && day >= 21) || (month1Based === 4 && day <= 19)) return 'Aries';
+        if ((month1Based === 4 && day >= 20) || (month1Based === 5 && day <= 20)) return 'Taurus';
+        if ((month1Based === 5 && day >= 21) || (month1Based === 6 && day <= 20)) return 'Gemini';
+        if ((month1Based === 6 && day >= 21) || (month1Based === 7 && day <= 22)) return 'Cancer';
+        if ((month1Based === 7 && day >= 23) || (month1Based === 8 && day <= 22)) return 'Leo';
+        if ((month1Based === 8 && day >= 23) || (month1Based === 9 && day <= 22)) return 'Virgo';
+        if ((month1Based === 9 && day >= 23) || (month1Based === 10 && day <= 22)) return 'Libra';
+        if ((month1Based === 10 && day >= 23) || (month1Based === 11 && day <= 21)) return 'Scorpio';
+        if ((month1Based === 11 && day >= 22) || (month1Based === 12 && day <= 21)) return 'Sagittarius';
+        if ((month1Based === 12 && day >= 22) || (month1Based === 1 && day <= 19)) return 'Capricorn';
+        if ((month1Based === 1 && day >= 20) || (month1Based === 2 && day <= 18)) return 'Aquarius';
+        return 'Pisces';
+      }
+
+      function getChineseZodiac(year) {
+        const idx = ((year - 4) % 12 + 12) % 12;
+        return CHINESE_ZODIAC[idx];
+      }
+
+      function getBirthdayObservance(birthMonth, birthDay, targetYear) {
+        if (birthMonth === 1 && birthDay === 29 && !isLeapYear(targetYear)) {
+          // Legal anniversary in non-leap years completes after Feb 28 -> March 1
+          return new Date(targetYear, 2, 1);
+        }
+        return new Date(targetYear, birthMonth, birthDay);
+      }
+
+      function formatNum(num) {
+        return Number(num).toLocaleString('en-US');
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. CORE CALCULATION & RENDERING ENGINE
+         ---------------------------------------------------------------------- */
+      function setValidation(message) {
+        if (message) {
+          els.validationText.textContent = message;
+          els.validationBanner.classList.add('visible');
+        } else {
+          els.validationBanner.classList.remove('visible');
+        }
+      }
+
+      function updateProgressRing(percentage, subLabel) {
+        const clamped = Math.max(0, Math.min(100, percentage));
+        const offset = RING_CIRCUMFERENCE - (clamped / 100) * RING_CIRCUMFERENCE;
+        els.ringProgressCircle.style.strokeDasharray = `${RING_CIRCUMFERENCE}`;
+        els.ringProgressCircle.style.strokeDashoffset = `${offset}`;
+        els.ringPctText.textContent = `${Math.round(clamped)}%`;
+        els.ringSubLabel.textContent = subLabel;
+      }
+
+      function applyGranularityFilter() {
+        els.metricCards.forEach(card => {
+          const grp = card.getAttribute('data-unit-group');
+          if (state.granularity === 'all' || state.granularity === grp) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      function calculateAndRender() {
+        const incBonus = state.inclusive === 'inclusive' ? 1 : 0;
+        const isBiz = state.dayMode === 'business';
+
+        if (state.mode === 'exact-age') {
+          const dob = parseLocalDate(els.dobDate.value, els.dobTime.value || '00:00');
+          const target = parseLocalDate(els.targetDate.value, '00:00');
+
+          if (!dob || !target) {
+            setValidation('Please select valid Date of Birth and Target Date values.');
+            return;
+          }
+
+          const dobDayOnly = new Date(dob.getFullYear(), dob.getMonth(), dob.getDate());
+          const targetDayOnly = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+
+          if (targetDayOnly < dobDayOnly) {
+            setValidation('Target date precedes the Date of Birth. Showing absolute difference.');
+          } else {
+            setValidation(null);
+          }
+
+          const start = dobDayOnly <= targetDayOnly ? dobDayOnly : targetDayOnly;
+          const end = dobDayOnly <= targetDayOnly ? targetDayOnly : dobDayOnly;
+
+          // Adjust end date by +1 day if inclusive mode is toggled
+          const adjustedEnd = new Date(end);
+          if (incBonus) adjustedEnd.setDate(adjustedEnd.getDate() + 1);
+
+          const ymd = getCalendarYMD(start, adjustedEnd);
+          const rawCalDays = getExactCalendarDays(start, end) + incBonus;
+          const bizDays = getBusinessDays(start, end, state.inclusive === 'inclusive');
+          const primaryDays = isBiz ? bizDays : rawCalDays;
+
+          // Time calculations incorporating birth time if target is today
+          const now = new Date();
+          const isTargetToday = toISODateString(targetDayOnly) === toISODateString(now);
+          const effectiveEndMs = isTargetToday
+            ? now.getTime()
+            : new Date(targetDayOnly.getFullYear(), targetDayOnly.getMonth(), targetDayOnly.getDate(), 0, 0, 0).getTime() + (incBonus * 86400000);
+
+          const diffMs = Math.max(0, effectiveEndMs - dob.getTime());
+          state.activeAnchorTimestamp = dob.getTime();
+
+          const totalHours = isBiz ? primaryDays * 24 : Math.floor(diffMs / 3600000);
+          const totalMinutes = isBiz ? primaryDays * 1440 : Math.floor(diffMs / 60000);
+          const totalWeeks = Math.floor(primaryDays / 7);
+          const remWeekDays = primaryDays % 7;
+          const totalMonths = ymd.years * 12 + ymd.months;
+
+          // Update Primary Hero Readout
+          els.readoutKicker.textContent = isTargetToday ? 'Exact Chronological Age' : `Age As Of ${toISODateString(targetDayOnly)}`;
+          els.outYears.textContent = ymd.years;
+          els.outMonths.textContent = ymd.months;
+          els.outDays.textContent = ymd.days;
+
+          const dayModeLabel = isBiz ? 'Business Days filter active' : 'True Gregorian calendar breakdown';
+          const incLabel = incBonus ? ' (Inclusive +1d)' : '';
+          els.outHeadlineNote.textContent = `${dayModeLabel}${incLabel}`;
+
+          // Next Birthday Countdown & Year Progress Ring
+          const bMonth = dob.getMonth();
+          const bDay = dob.getDate();
+          let lastBday = getBirthdayObservance(bMonth, bDay, targetDayOnly.getFullYear());
+          let nextBday;
+
+          if (lastBday > targetDayOnly) {
+            nextBday = lastBday;
+            lastBday = getBirthdayObservance(bMonth, bDay, targetDayOnly.getFullYear() - 1);
+          } else {
+            nextBday = getBirthdayObservance(bMonth, bDay, targetDayOnly.getFullYear() + 1);
+          }
+
+          const daysUntilBday = getExactCalendarDays(targetDayOnly, nextBday);
+          const cycleLength = Math.max(1, getExactCalendarDays(lastBday, nextBday));
+          const cycleElapsed = Math.max(0, getExactCalendarDays(lastBday, targetDayOnly));
+          const cyclePct = (cycleElapsed / cycleLength) * 100;
+
+          const bdayYMD = getCalendarYMD(targetDayOnly, nextBday);
+          els.ringPanelTitle.textContent = daysUntilBday === 0 ? 'Happy Birthday Today!' : 'Next Birthday Countdown';
+          els.bdayCountdownMain.textContent = daysUntilBday === 0
+            ? 'Celebrating today!'
+            : `${bdayYMD.months} months, ${bdayYMD.days} days (${formatNum(daysUntilBday)} days left)`;
+
+          updateProgressRing(cyclePct, 'Year Cycle');
+
+          // Metadata Badges
+          els.metaBadgesRow.style.display = 'flex';
+          els.metaBornDay.textContent = WEEKDAYS[dobDayOnly.getDay()];
+          els.metaZodiacWest.textContent = getWesternZodiac(bMonth + 1, bDay);
+          els.metaZodiacCn.textContent = getChineseZodiac(dob.getFullYear());
+
+          // Metric Cards
+          els.lblTotalDays.textContent = isBiz ? 'Business Days (Active)' : 'Total Calendar Days';
+          els.valTotalDays.textContent = formatNum(primaryDays);
+          els.valTotalWeeks.textContent = `${formatNum(totalWeeks)} wks, ${remWeekDays} d`;
+          els.valTotalMonths.textContent = formatNum(totalMonths);
+          els.valBusinessDays.textContent = formatNum(bizDays);
+          els.valTotalHours.textContent = formatNum(totalHours);
+          els.valTotalMinutes.textContent = formatNum(totalMinutes);
+
+          state.lastSummaryText =
+            `AgeCalc Summary (${toISODateString(targetDayOnly)}): ` +
+            `${ymd.years} Years, ${ymd.months} Months, ${ymd.days} Days | ` +
+            `Total: ${formatNum(primaryDays)} ${isBiz ? 'business' : 'calendar'} days (${formatNum(totalWeeks)} weeks) | ` +
+            `Born: ${WEEKDAYS[dobDayOnly.getDay()]} (${getWesternZodiac(bMonth + 1, bDay)} / ${getChineseZodiac(dob.getFullYear())}) | ` +
+            `Next Birthday in ${daysUntilBday} days.`;
+
+        } else if (state.mode === 'date-span') {
+          const sDate = parseLocalDate(els.spanStart.value);
+          const eDate = parseLocalDate(els.spanEnd.value);
+
+          if (!sDate || !eDate) {
+            setValidation('Please enter both Start Date and End Date.');
+            return;
+          }
+
+          if (eDate < sDate) {
+            setValidation('End date is earlier than Start date. Showing absolute duration.');
+          } else {
+            setValidation(null);
+          }
+
+          const start = sDate <= eDate ? sDate : eDate;
+          const end = sDate <= eDate ? eDate : sDate;
+          const adjustedEnd = new Date(end);
+          if (incBonus) adjustedEnd.setDate(adjustedEnd.getDate() + 1);
+
+          const ymd = getCalendarYMD(start, adjustedEnd);
+          const rawCalDays = getExactCalendarDays(start, end) + incBonus;
+          const bizDays = getBusinessDays(start, end, state.inclusive === 'inclusive');
+          const primaryDays = isBiz ? bizDays : rawCalDays;
+
+          state.activeAnchorTimestamp = null;
+
+          els.readoutKicker.textContent = 'Exact Date-to-Date Duration';
+          els.outYears.textContent = ymd.years;
+          els.outMonths.textContent = ymd.months;
+          els.outDays.textContent = ymd.days;
+          els.outHeadlineNote.textContent = `${toISODateString(start)} → ${toISODateString(end)}${incBonus ? ' (Inclusive)' : ''}`;
+          els.outLiveSeconds.textContent = `${formatNum(primaryDays * 86400)} seconds`;
+
+          // Ring shows Business Day ratio of the span
+          const bizRatio = rawCalDays > 0 ? (bizDays / rawCalDays) * 100 : 0;
+          updateProgressRing(bizRatio, 'Workdays');
+          els.ringPanelTitle.textContent = 'Span Breakdown & Weekdays';
+          els.bdayCountdownMain.textContent = `${formatNum(bizDays)} working days out of ${formatNum(rawCalDays)} total days`;
+          els.metaBadgesRow.style.display = 'flex';
+          els.metaBornDay.textContent = WEEKDAYS[start.getDay()];
+          els.metaZodiacWest.textContent = `End: ${WEEKDAYS[end.getDay()]}`;
+          els.metaZodiacCn.textContent = `${rawCalDays - bizDays} Weekend Days`;
+
+          els.lblTotalDays.textContent = isBiz ? 'Business Days (Active)' : 'Total Calendar Days';
+          els.valTotalDays.textContent = formatNum(primaryDays);
+          els.valTotalWeeks.textContent = `${formatNum(Math.floor(primaryDays / 7))} wks, ${primaryDays % 7} d`;
+          els.valTotalMonths.textContent = formatNum(ymd.years * 12 + ymd.months);
+          els.valBusinessDays.textContent = formatNum(bizDays);
+          els.valTotalHours.textContent = formatNum(primaryDays * 24);
+          els.valTotalMinutes.textContent = formatNum(primaryDays * 1440);
+
+          state.lastSummaryText =
+            `AgeCalc Date Span (${toISODateString(start)} to ${toISODateString(end)}): ` +
+            `${ymd.years} Years, ${ymd.months} Months, ${ymd.days} Days | ` +
+            `${formatNum(rawCalDays)} Calendar Days | ${formatNum(bizDays)} Business Days.`;
+
+        } else if (state.mode === 'age-gap') {
+          const dobA = parseLocalDate(els.personADob.value);
+          const dobB = parseLocalDate(els.personBDob.value);
+          const nameA = (els.personAName.value || 'Person A').trim();
+          const nameB = (els.personBName.value || 'Person B').trim();
+
+          if (!dobA || !dobB) {
+            setValidation('Please enter birth dates for both people.');
+            return;
+          }
+          setValidation(null);
+
+          const olderFirst = dobA <= dobB;
+          const start = olderFirst ? dobA : dobB;
+          const end = olderFirst ? dobB : dobA;
+          const olderName = olderFirst ? nameA : nameB;
+          const youngerName = olderFirst ? nameB : nameA;
+
+          const adjustedEnd = new Date(end);
+          if (incBonus) adjustedEnd.setDate(adjustedEnd.getDate() + 1);
+
+          const ymd = getCalendarYMD(start, adjustedEnd);
+          const rawCalDays = getExactCalendarDays(start, end) + incBonus;
+          const bizDays = getBusinessDays(start, end, state.inclusive === 'inclusive');
+          const primaryDays = isBiz ? bizDays : rawCalDays;
+
+          state.activeAnchorTimestamp = null;
+
+          els.readoutKicker.textContent = 'Exact Age Gap Comparison';
+          els.outYears.textContent = ymd.years;
+          els.outMonths.textContent = ymd.months;
+          els.outDays.textContent = ymd.days;
+
+          const whoOlderText = rawCalDays === 0
+            ? `${nameA} and ${nameB} were born on the exact same day!`
+            : `${olderName} is older than ${youngerName}`;
+
+          els.outHeadlineNote.textContent = whoOlderText;
+          els.outLiveSeconds.textContent = `${formatNum(primaryDays * 86400)} seconds apart`;
+
+          // Ring shows relative age ratio today
+          const today = new Date();
+          const ageADays = Math.max(1, getExactCalendarDays(dobA, today));
+          const ageBDays = Math.max(1, getExactCalendarDays(dobB, today));
+          const youngerToOlderPct = (Math.min(ageADays, ageBDays) / Math.max(ageADays, ageBDays)) * 100;
+
+          updateProgressRing(youngerToOlderPct, 'Age Ratio');
+          els.ringPanelTitle.textContent = whoOlderText;
+          els.bdayCountdownMain.textContent = `Difference: ${ymd.years}y ${ymd.months}m ${ymd.days}d (${formatNum(rawCalDays)} days)`;
+
+          els.metaBadgesRow.style.display = 'flex';
+          els.metaBornDay.textContent = `${nameA} (${WEEKDAYS[dobA.getDay()].slice(0, 3)})`;
+          els.metaZodiacWest.textContent = `${nameB} (${WEEKDAYS[dobB.getDay()].slice(0, 3)})`;
+          els.metaZodiacCn.textContent = `${Math.round(youngerToOlderPct)}% Age Parity`;
+
+          els.lblTotalDays.textContent = isBiz ? 'Business Days Gap' : 'Total Days Difference';
+          els.valTotalDays.textContent = formatNum(primaryDays);
+          els.valTotalWeeks.textContent = `${formatNum(Math.floor(primaryDays / 7))} wks, ${primaryDays % 7} d`;
+          els.valTotalMonths.textContent = formatNum(ymd.years * 12 + ymd.months);
+          els.valBusinessDays.textContent = formatNum(bizDays);
+          els.valTotalHours.textContent = formatNum(primaryDays * 24);
+          els.valTotalMinutes.textContent = formatNum(primaryDays * 1440);
+
+          state.lastSummaryText =
+            `AgeCalc Gap (${nameA} vs ${nameB}): ${whoOlderText} by ` +
+            `${ymd.years} Years, ${ymd.months} Months, ${ymd.days} Days (${formatNum(rawCalDays)} total days).`;
+        }
+
+        applyGranularityFilter();
+        updateLiveSecondsTicker();
+      }
+
+      function updateLiveSecondsTicker() {
+        if (state.mode !== 'exact-age' || !state.activeAnchorTimestamp) return;
+        const target = parseLocalDate(els.targetDate.value, '00:00');
+        const now = new Date();
+        if (!target) return;
+
+        const isTargetToday = toISODateString(target) === toISODateString(now);
+        const endMs = isTargetToday ? now.getTime() : target.getTime();
+        const totalSec = Math.max(0, Math.floor((endMs - state.activeAnchorTimestamp) / 1000));
+        els.outLiveSeconds.textContent = `${formatNum(totalSec)} seconds alive`;
+      }
+
+      /* ----------------------------------------------------------------------
+         5. TAB SWITCHING, FILTERS & DEADLINE OFFSET
+         ---------------------------------------------------------------------- */
+      function switchMode(newMode) {
+        state.mode = newMode;
+        els.modeTabs.forEach(tab => {
+          const active = tab.getAttribute('data-mode') === newMode;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.entries(els.modePanels).forEach(([key, panel]) => {
+          panel.hidden = key !== newMode;
+        });
+        calculateAndRender();
+      }
+
+      function applyDateOffset() {
+        const base = parseLocalDate(els.spanStart.value);
+        if (!base) {
+          showToast('Select a valid Start Date first.');
+          return;
+        }
+        const op = els.offsetOp.value === 'sub' ? -1 : 1;
+        const qty = parseInt(els.offsetQty.value, 10) || 0;
+        const unit = els.offsetUnit.value;
+        const result = new Date(base);
+
+        if (unit === 'days') {
+          result.setDate(result.getDate() + op * qty);
+        } else if (unit === 'weeks') {
+          result.setDate(result.getDate() + op * qty * 7);
+        } else if (unit === 'months') {
+          const origDay = result.getDate();
+          result.setDate(1);
+          result.setMonth(result.getMonth() + op * qty);
+          result.setDate(Math.min(origDay, daysInMonth(result.getFullYear(), result.getMonth())));
+        } else if (unit === 'years') {
+          const origDay = result.getDate();
+          result.setDate(1);
+          result.setFullYear(result.getFullYear() + op * qty);
+          result.setDate(Math.min(origDay, daysInMonth(result.getFullYear(), result.getMonth())));
+        }
+
+        els.spanEnd.value = toISODateString(result);
+        calculateAndRender();
+        showToast(`End date updated to ${els.spanEnd.value}`);
+      }
+
+      /* ----------------------------------------------------------------------
+         6. SAVED PROFILES (LOCALSTORAGE)
+         ---------------------------------------------------------------------- */
+      function loadSavedProfiles() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function persistSavedProfiles(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {
+          // Ignore quota errors
+        }
+      }
+
+      function renderSavedProfiles() {
+        const all = loadSavedProfiles();
+        const filtered = state.savedFilter === 'all'
+          ? all
+          : all.filter(item => item.mode === state.savedFilter);
+
+        els.savedProfilesList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('span');
+          empty.style.fontSize = '0.8rem';
+          empty.style.color = 'var(--text-muted)';
+          empty.textContent = all.length === 0
+            ? 'No saved dates yet. Enter a name above to bookmark up to 6 birthdays or date checks.'
+            : 'No saved items match the selected filter.';
+          els.savedProfilesList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(item => {
+          const chip = document.createElement('div');
+          chip.className = 'saved-chip';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'saved-chip-load';
+
+          const tag = document.createElement('span');
+          tag.className = 'saved-chip-tag';
+          tag.textContent = item.mode === 'exact-age' ? 'BDAY' : item.mode === 'date-span' ? 'SPAN' : 'GAP';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${item.label} (${item.primaryDate})`;
+
+          loadBtn.appendChild(tag);
+          loadBtn.appendChild(labelSpan);
+
+          loadBtn.addEventListener('click', () => {
+            switchMode(item.mode);
+            if (item.mode === 'exact-age') {
+              els.dobDate.value = item.primaryDate;
+              els.dobTime.value = item.time || '00:00';
+              if (item.secondaryDate) els.targetDate.value = item.secondaryDate;
+            } else if (item.mode === 'date-span') {
+              els.spanStart.value = item.primaryDate;
+              if (item.secondaryDate) els.spanEnd.value = item.secondaryDate;
+            } else if (item.mode === 'age-gap') {
+              els.personADob.value = item.primaryDate;
+              if (item.secondaryDate) els.personBDob.value = item.secondaryDate;
+            }
+            calculateAndRender();
+            showToast(`Loaded "${item.label}"`);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'saved-chip-del';
+          delBtn.setAttribute('aria-label', `Delete ${item.label}`);
+          delBtn.innerHTML = '&times;';
+          delBtn.addEventListener('click', () => {
+            const updated = loadSavedProfiles().filter(p => p.id !== item.id);
+            persistSavedProfiles(updated);
+            renderSavedProfiles();
+            showToast(`Removed "${item.label}"`);
+          });
+
+          chip.appendChild(loadBtn);
+          chip.appendChild(delBtn);
+          els.savedProfilesList.appendChild(chip);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. EVENT LISTENERS & INITIALIZATION
+         ---------------------------------------------------------------------- */
+      function setDefaults() {
+        const today = new Date();
+        const todayISO = toISODateString(today);
+
+        // Sensible default birth date (e.g., May 15, 1995) so workspace is immediately rich
+        els.dobDate.value = '1995-05-15';
+        els.dobTime.value = '08:30';
+        els.targetDate.value = todayISO;
+
+        // Date span defaults
+        els.spanStart.value = todayISO;
+        const plus90 = new Date(today);
+        plus90.setDate(plus90.getDate() + 90);
+        els.spanEnd.value = toISODateString(plus90);
+
+        // Age gap defaults
+        els.personAName.value = 'Person A';
+        els.personADob.value = '1992-08-20';
+        els.personBName.value = 'Person B';
+        els.personBDob.value = '1996-11-04';
+
+        els.footerYear.textContent = today.getFullYear();
+      }
+
+      // Mode Tabs
+      els.modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchMode(tab.getAttribute('data-mode')));
+      });
+
+      // Footer Jump Links
+      document.querySelectorAll('[data-jump-mode]').forEach(link => {
+        link.addEventListener('click', () => {
+          switchMode(link.getAttribute('data-jump-mode'));
+        });
+      });
+
+      // Smart Filter Pills
+      els.pillBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-filter');
+          const val = btn.getAttribute('data-val');
+          state[group] = val;
+
+          document.querySelectorAll(`.pill-btn[data-filter="${group}"]`).forEach(sibling => {
+            sibling.classList.toggle('active', sibling === btn);
+          });
+          calculateAndRender();
+        });
+      });
+
+      // Saved Profiles Filter
+      els.savedFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.savedFilter = btn.getAttribute('data-saved-filter');
+          els.savedFilterBtns.forEach(s => s.classList.toggle('active', s === btn));
+          renderSavedProfiles();
+        });
+      });
+
+      // Live input recalculation
+      [
+        els.dobDate, els.dobTime, els.targetDate,
+        els.spanStart, els.spanEnd,
+        els.personAName, els.personADob, els.personBName, els.personBDob
+      ].forEach(input => {
+        input.addEventListener('input', calculateAndRender);
+        input.addEventListener('change', calculateAndRender);
+      });
+
+      // Quick Target Date Presets
+      els.presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset');
+          const now = new Date();
+          if (preset === 'today') {
+            els.targetDate.value = toISODateString(now);
+          } else if (preset === 'next-jan1') {
+            els.targetDate.value = `${now.getFullYear() + 1}-01-01`;
+          } else if (preset === 'end-year') {
+            els.targetDate.value = `${now.getFullYear()}-12-31`;
+          } else if (preset === 'plus-10y') {
+            const cur = parseLocalDate(els.targetDate.value) || now;
+            cur.setFullYear(cur.getFullYear() + 10);
+            els.targetDate.value = toISODateString(cur);
+          }
+          calculateAndRender();
+        });
+      });
+
+      // Deadline Offset Apply
+      els.applyOffsetBtn.addEventListener('click', applyDateOffset);
+
+      // Action Buttons
+      els.btnCalculate.addEventListener('click', () => {
+        calculateAndRender();
+        showToast('Chronological telemetry updated');
+      });
+
+      els.btnToday.addEventListener('click', () => {
+        const todayISO = toISODateString(new Date());
+        if (state.mode === 'exact-age') els.targetDate.value = todayISO;
+        if (state.mode === 'date-span') els.spanEnd.value = todayISO;
+        if (state.mode === 'age-gap') els.personBDob.value = todayISO;
+        calculateAndRender();
+        showToast('Set target date to today');
+      });
+
+      els.btnReset.addEventListener('click', () => {
+        setDefaults();
+        calculateAndRender();
+        showToast('Calculator reset to defaults');
+      });
+
+      els.btnCopy.addEventListener('click', async () => {
+        if (!state.lastSummaryText) return;
+        try {
+          await navigator.clipboard.writeText(state.lastSummaryText);
+          showToast('Summary copied to clipboard');
+        } catch {
+          showToast('Unable to access clipboard');
+        }
+      });
+
+      // Live Seconds Toggle
+      els.liveTickToggle.addEventListener('click', () => {
+        state.liveTick = !state.liveTick;
+        els.liveTickToggle.classList.toggle('paused', !state.liveTick);
+        els.liveToggleLabel.textContent = state.liveTick ? 'Live Seconds: ON' : 'Live Seconds: PAUSED';
+      });
+
+      // Save Profile Form
+      els.saveProfileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const label = els.profileLabelInput.value.trim();
+        if (!label) return;
+
+        const existing = loadSavedProfiles();
+        if (existing.length >= MAX_PROFILES) {
+          showToast(`Maximum ${MAX_PROFILES} saved profiles reached. Delete one first.`);
+          return;
+        }
+
+        let primaryDate = '';
+        let secondaryDate = '';
+        let time = '00:00';
+
+        if (state.mode === 'exact-age') {
+          primaryDate = els.dobDate.value;
+          secondaryDate = els.targetDate.value;
+          time = els.dobTime.value || '00:00';
+        } else if (state.mode === 'date-span') {
+          primaryDate = els.spanStart.value;
+          secondaryDate = els.spanEnd.value;
+        } else {
+          primaryDate = els.personADob.value;
+          secondaryDate = els.personBDob.value;
+        }
+
+        if (!primaryDate) {
+          showToast('Enter a valid date before saving.');
+          return;
+        }
+
+        existing.unshift({
+          id: Date.now().toString(36),
+          label,
+          mode: state.mode,
+          primaryDate,
+          secondaryDate,
+          time
+        });
+
+        persistSavedProfiles(existing);
+        els.profileLabelInput.value = '';
+        renderSavedProfiles();
+        showToast(`Saved "${label}"`);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const answer = item.querySelector('.faq-answer');
+          const isOpen = item.classList.contains('open');
+
+          document.querySelectorAll('.faq-item.open').forEach(openItem => {
+            openItem.classList.remove('open');
+            openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            openItem.querySelector('.faq-answer').style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Boot
+      setDefaults();
+      calculateAndRender();
+      renderSavedProfiles();
+
+      // 1-Second Horology Ticker
+      setInterval(() => {
+        if (state.liveTick && state.mode === 'exact-age') {
+          updateLiveSecondsTicker();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
